@@ -97,7 +97,7 @@ void Tasks::buzz(uint8_t fastBuzzNumber = 1) {
 
 bool Tasks::isLaunchDetected() {
 
-    if (glob.dataFrame.altitude > 20) {
+    if (!digitalRead(SHEAR_WIRE_PIN)) {
 
         criteriaCounter++;
         if (criteriaCounter > CRITERIA_MARGIN) {
@@ -115,7 +115,7 @@ bool Tasks::isLaunchDetected() {
 
 bool Tasks::isApogeeDetected() {
 
-    if (glob.dataFrame.altitude > 118) {
+    if (digitalRead(SHEAR_WIRE_PIN)) {
 
         criteriaCounter++;
         if (criteriaCounter > CRITERIA_MARGIN) {
@@ -175,7 +175,7 @@ void Tasks::flashTask() {
     File file;
     bool appendFlash = false;
 
-    while (glob.dataFrame.rocketState < FLIGHT) {
+    while (glob.dataFrame.rocketState < FIRST_SEPAR) {
         vTaskDelay(10 / portTICK_PERIOD_MS);
     }
 

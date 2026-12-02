@@ -2,6 +2,7 @@
 #define PIN_DEFINITIONS_H
 
 #define SWITCH_PIN 0
+#define SHEAR_WIRE_PIN 14
 
 #define SEPAR1_PIN 5
 #define SEPAR2_PIN 6

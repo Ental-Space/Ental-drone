@@ -31,6 +31,7 @@ void setup() {
     pinMode(CONT1_PIN, INPUT);
     pinMode(CONT2_PIN, INPUT);
     pinMode(SWITCH_PIN, INPUT_PULLUP);
+    pinMode(SHEAR_WIRE_PIN, INPUT_PULLUP);
 
     // CONFIG:
     EEPROM.begin(sizeof(glob.memory));
