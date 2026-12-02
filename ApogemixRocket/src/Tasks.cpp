@@ -32,6 +32,13 @@ void Tasks::measure() {
     glob.dataFrame.pressure = getPressureMedian();
     glob.dataFrame.temper = bmp.readTemperature() * TEMPERATURE_FIX_A + TEMPERATURE_FIX_B;
 
+    // Accelerometer magnitude and deviation from the vertical sensor axis:
+    LSM6DSVData imuData;
+    if (imu.readAccelerometer(imuData)) {
+        glob.dataFrame.accelMagnitude = imuData.accelMagnitude;
+        glob.dataFrame.accelDeviation = imuData.accelDeviation;
+    }
+
     // Time:
     uint32_t newTime = millis();
     uint32_t timeDiff = newTime - glob.dataFrame.time;
